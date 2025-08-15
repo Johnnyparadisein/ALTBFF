@@ -1,0 +1,128 @@
+/* Print Styles for PDF Generation */
+@media print {
+    /* Reset page margins for clean PDF */
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    /* Ensure content fills the page properly */
+    body {
+        margin: 0;
+        padding: 0;
+        background: #ffffff !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Remove animations for print */
+    * {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    /* Adjust header for single page */
+    .header {
+        min-height: 100vh;
+        page-break-after: always;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Hide scroll indicator */
+    .scroll-indicator {
+        display: none;
+    }
+
+    /* Ensure services section stays together */
+    .services {
+        page-break-inside: avoid;
+        padding: 60px 0;
+    }
+
+    .services-grid {
+        page-break-inside: avoid;
+    }
+
+    .service-card {
+        page-break-inside: avoid;
+        margin-bottom: 40px;
+    }
+
+    /* Footer adjustments */
+    .footer {
+        background: #000000 !important;
+        color: #ffffff !important;
+        page-break-inside: avoid;
+        padding: 60px 0;
+    }
+
+    .footer * {
+        color: #ffffff !important;
+    }
+
+    /* Ensure icon borders are visible */
+    .icon-abstract {
+        border: 2px solid #000000 !important;
+    }
+
+    /* Font size adjustments for print */
+    .main-title {
+        font-size: 72pt !important;
+    }
+
+    .subtitle {
+        font-size: 14pt !important;
+    }
+
+    .section-title {
+        font-size: 36pt !important;
+    }
+
+    .service-title {
+        font-size: 18pt !important;
+    }
+
+    .service-description {
+        font-size: 11pt !important;
+        line-height: 1.6 !important;
+    }
+
+    /* Container width for print */
+    .container {
+        max-width: 100%;
+        padding: 0 40px;
+    }
+
+    /* Grid adjustments for print */
+    @media (min-width: 768px) {
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+    }
+}
+
+/* High-resolution print styles */
+@media print and (min-resolution: 300dpi) {
+    /* Sharper text rendering */
+    body {
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    /* Ensure borders are crisp */
+    .icon-abstract {
+        border-width: 3px !important;
+    }
+}
+
+/* Link to include in HTML for print optimization */
+/* Add this to your HTML head section:
+   <link rel="stylesheet" href="print-styles.css" media="print">
+*/

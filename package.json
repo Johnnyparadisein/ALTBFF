@@ -1,0 +1,22 @@
+{
+  "name": "buff-labs-alta-offer",
+  "version": "1.0.0",
+  "description": "Single-page offer design for Buff Labs X ALTA collaboration",
+  "main": "index.html",
+  "scripts": {
+    "generate-pdf": "node generate-pdf.js",
+    "install-deps": "npm install"
+  },
+  "keywords": [
+    "design",
+    "offer",
+    "buff-labs",
+    "alta",
+    "georgian"
+  ],
+  "author": "Buff Labs",
+  "license": "MIT",
+  "devDependencies": {
+    "puppeteer": "^21.0.0"
+  }
+}

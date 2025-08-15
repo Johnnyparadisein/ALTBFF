@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buff Labs X ALTA - AI კრეატიული პარტნიორობა</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Georgian:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="print-styles.css" media="print">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Georgian', 'Inter', sans-serif;
+            background: #ffffff;
+            color: #000000;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Apply Noto Sans Georgian to all Georgian text */
+        .main-title, .main-section-title, .subtitle, .footer-title, .collaboration-note, .subsection-title, .gallery-title, p, h1, h2, h3, h4 {
+            font-family: 'Noto Sans Georgian', 'Inter', sans-serif;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Header Section */
+        .header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo-container {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 60px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .divider {
+            width: 2px;
+            height: 40px;
+            background: #000;
+        }
+
+        .main-title {
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 80px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+            letter-spacing: 0.02em;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: #000;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: #000;
+            animation: scrollDown 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollDown {
+            0% { transform: translateY(-20px); }
+            100% { transform: translateY(60px); }
+        }
+
+        /* Main Sections */
+        .main-section {
+            min-height: 100vh;
+            padding: 120px 0;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #222;
+        }
+
+        .video-section {
+            background: #ffffff;
+        }
+
+        .fb-section {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .ai-reviewer-section {
+            background: #ffffff;
+            padding: 120px 0 80px;
+            min-height: auto;
+        }
+
+        /* Section Content Layout */
+        .section-content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .section-content-wrapper.reverse {
+            direction: rtl;
+        }
+
+        .section-content-wrapper.reverse > * {
+            direction: ltr;
+        }
+
+        .section-text-content {
+            max-width: 500px;
+        }
+
+        .section-number {
+            font-size: 5rem;
+            font-weight: 800;
+            color: #e0e0e0;
+            line-height: 1;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .fb-section .section-number {
+            color: #333;
+        }
+
+        .main-section-title {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 30px;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .main-section-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .fb-section .main-section-description {
+            color: #999;
+        }
+
+        .main-section-description.center {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Section Media */
+        .section-media-content {
+            width: 100%;
+        }
+
+        .section-video {
+            width: 100%;
+            height: auto;
+            border: 2px solid #000;
+            display: block;
+        }
+
+        .fb-posts-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .fb-showcase-image {
+            width: 100%;
+            height: auto;
+            border: 2px solid #fff;
+            transition: transform 0.3s ease;
+        }
+
+        .fb-showcase-image:hover {
+            transform: scale(1.03);
+        }
+
+        /* AI Reviewer Section Specific */
+        .section-header-center {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .ai-reviewer-content {
+            margin-top: 60px;
+        }
+
+        .main-character-container {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .main-character {
+            max-width: 400px;
+            height: auto;
+            border: 2px solid #000;
+        }
+
+        .avatar-showcase {
+            background: #f8f8f8;
+            padding: 80px 40px;
+            border-radius: 0;
+            border: 2px solid #000;
+        }
+
+        .subsection-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .avatar-video-wrapper {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            border: 2px solid #000;
+        }
+
+        .showcase-video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .gallery-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .angles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .angle-image {
+            width: 100%;
+            height: auto;
+            border: 1px solid #000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .angle-image:hover {
+            transform: translateY(-5px);
+            border-width: 2px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 100px 0;
+            background: #000;
+            color: #fff;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            margin-bottom: 40px;
+        }
+
+        .contact-label {
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            color: #999;
+            margin-bottom: 10px;
+        }
+
+        .contact-details {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .collaboration-note {
+            font-size: 1.4rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            margin-top: 60px;
+            opacity: 0.8;
+        }
+
+
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .main-section {
+                min-height: auto;
+                padding: 80px 0;
+            }
+
+            .section-content-wrapper {
+                grid-template-columns: 1fr;
+                gap: 60px;
+                text-align: center;
+            }
+
+            .section-content-wrapper.reverse {
+                direction: ltr;
+            }
+
+            .section-text-content {
+                max-width: 100%;
+            }
+
+            .fb-posts-showcase {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .angles-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .main-title {
+                font-size: clamp(2.5rem, 10vw, 4rem);
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .logo-container {
+                gap: 30px;
+            }
+
+            .logo {
+                font-size: 1rem;
+            }
+
+            .main-section {
+                padding: 60px 0;
+            }
+
+            .section-number {
+                font-size: 3rem;
+            }
+
+            .main-section-title {
+                font-size: 2rem;
+            }
+
+            .main-section-description {
+                font-size: 1rem;
+            }
+
+            .avatar-showcase {
+                padding: 40px 20px;
+            }
+
+            .angles-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 15px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Additional Animation Classes */
+        .fade-in-element {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in-element.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Section Borders */
+        .main-section:last-of-type {
+            border-bottom: none;
+        }
+
+        /* Image Modal */
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-image {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: 300;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10000;
+        }
+
+        .close-modal:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Additional styling for clean look */
+        ::selection {
+            background: #000;
+            color: #fff;
+        }
+
+        .footer ::selection {
+            background: #fff;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo">BUFF LABS</div>
+                <div class="divider"></div>
+                <div class="logo">ALTA</div>
+            </div>
+            <h1 class="main-title">Buff Labs × ALTA</h1>
+            <p class="subtitle">თანამშრომლობა, რომელიც ციფრულ სამყაროს ცვლის</p>
+            <div class="scroll-indicator">
+                <div class="scroll-line"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section 1: AI Video Content Generation -->
+    <section class="main-section video-section">
+        <div class="container">
+            <div class="section-content-wrapper">
+                <div class="section-text-content">
+                    <p class="section-number">01</p>
+                    <h2 class="main-section-title">AI ვიდეო კონტენტის გენერაცია</h2>
+                </div>
+                <div class="section-media-content">
+                    <video class="section-video" autoplay muted loop playsinline controls>
+                        <source src="Video Example/video 1.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Facebook Content -->
+    <section class="main-section fb-section">
+        <div class="container">
+            <div class="section-content-wrapper reverse">
+                <div class="section-media-content">
+                    <div class="fb-posts-showcase">
+                        <img src="FB posts/post 1.png" alt="Facebook Post Example 1" class="fb-showcase-image">
+                        <img src="FB posts/post 2.png" alt="Facebook Post Example 2" class="fb-showcase-image">
+                    </div>
+                </div>
+                <div class="section-text-content">
+                    <p class="section-number">02</p>
+                    <h2 class="main-section-title">Facebook კონტენტი განსხვავებული სტილებით</h2>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Digital AI Reviewer -->
+    <section class="main-section ai-reviewer-section">
+        <div class="container">
+            <div class="section-header-center">
+                <p class="section-number">03</p>
+                <h2 class="main-section-title">Digital AI მიმომხილველი</h2>
+            </div>
+            
+            <div class="ai-reviewer-content">
+                <!-- Main Character -->
+                <div class="main-character-container">
+                    <img src="Digital AI Reviewer/Main Character.png" alt="AI Reviewer Character" class="main-character">
+                </div>
+                
+                <!-- Avatar Video -->
+                <div class="avatar-showcase">
+                    <h3 class="subsection-title">360° ციფრული პერსონაჟები</h3>
+                    <div class="avatar-video-wrapper">
+                        <video class="showcase-video" autoplay muted loop playsinline controls>
+                            <source src="Digital AI Reviewer/Avatar video.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    
+                    <!-- Avatar Angles Gallery -->
+                    <div class="avatar-angles-gallery">
+                        <h4 class="gallery-title">ავატარის სხვადასხვა კუთხეები</h4>
+                        <div class="angles-grid">
+                            <img src="Digital AI Reviewer/Avatar From diffrent angles/Avatar 1 (1).png" alt="Avatar Angle 1" class="angle-image">
+                            <img src="Digital AI Reviewer/Avatar From diffrent angles/Avatar 1 (2).png" alt="Avatar Angle 2" class="angle-image">
+                            <img src="Digital AI Reviewer/Avatar From diffrent angles/Avatar 1 (3).png" alt="Avatar Angle 3" class="angle-image">
+                            <img src="Digital AI Reviewer/Avatar From diffrent angles/Avatar 1 (4).png" alt="Avatar Angle 4" class="angle-image">
+                            <img src="Digital AI Reviewer/Avatar From diffrent angles/Avatar 1 (5).png" alt="Avatar Angle 5" class="angle-image">
+                            <img src="Digital AI Reviewer/Avatar From diffrent angles/Avatar 1 (6).png" alt="Avatar Angle 6" class="angle-image">
+                            <img src="Digital AI Reviewer/Avatar From diffrent angles/Avatar 1 (7).png" alt="Avatar Angle 7" class="angle-image">
+                            <img src="Digital AI Reviewer/Avatar From diffrent angles/Avatar 1 (8).png" alt="Avatar Angle 8" class="angle-image">
+                            <img src="Digital AI Reviewer/Avatar From diffrent angles/Avatar 1 (9).png" alt="Avatar Angle 9" class="angle-image">
+                            <img src="Digital AI Reviewer/Avatar From diffrent angles/Avatar 1 (10).png" alt="Avatar Angle 10" class="angle-image">
+                            <img src="Digital AI Reviewer/Avatar From diffrent angles/Avatar 1 (11).png" alt="Avatar Angle 11" class="angle-image">
+                            <img src="Digital AI Reviewer/Avatar From diffrent angles/Avatar 1 (12).png" alt="Avatar Angle 12" class="angle-image">
+                            <img src="Digital AI Reviewer/Avatar From diffrent angles/Avatar 1 (13).png" alt="Avatar Angle 13" class="angle-image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="contact-info">
+                    <p class="contact-label">BUFF LABS</p>
+                    <p class="contact-details">info@bufflabs.ge</p>
+                    <p class="contact-details">+995 555 123 456</p>
+                </div>
+                <p class="collaboration-note">კრეატიული მომავალი იწყება აქ</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth reveal on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('fade-in-element')) {
+                        entry.target.classList.add('visible');
+                    } else {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe sections on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.main-section');
+            elements.forEach(el => {
+                if (!el.style.animationDelay) {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(30px)';
+                    el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    observer.observe(el);
+                }
+            });
+
+            // Animate individual elements
+            const fadeElements = document.querySelectorAll('.section-number, .main-section-title, .section-media-content');
+            fadeElements.forEach(el => {
+                el.classList.add('fade-in-element');
+                observer.observe(el);
+            });
+
+            // Image modal functionality for avatar angles
+            const avatarAngles = document.querySelectorAll('.angle-image');
+            avatarAngles.forEach(img => {
+                img.addEventListener('click', function() {
+                    const modal = document.createElement('div');
+                    modal.className = 'image-modal';
+                    modal.innerHTML = `
+                        <span class="close-modal">&times;</span>
+                        <img src="${this.src}" alt="${this.alt}" class="modal-image">
+                    `;
+                    document.body.appendChild(modal);
+                    document.body.style.overflow = 'hidden';
+
+                    setTimeout(() => modal.classList.add('active'), 10);
+
+                    modal.querySelector('.close-modal').addEventListener('click', () => {
+                        modal.classList.remove('active');
+                        setTimeout(() => {
+                            document.body.removeChild(modal);
+                            document.body.style.overflow = 'auto';
+                        }, 300);
+                    });
+
+                    modal.addEventListener('click', (e) => {
+                        if (e.target === modal) {
+                            modal.classList.remove('active');
+                            setTimeout(() => {
+                                document.body.removeChild(modal);
+                                document.body.style.overflow = 'auto';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
